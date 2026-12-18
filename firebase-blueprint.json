@@ -1,0 +1,188 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User preferences, personalized greeting name, theme mode, and app lock security settings.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this profile."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name shown in startup greeting."
+        },
+        "themeMode": {
+          "type": "string",
+          "enum": ["SYSTEM", "LIGHT", "DARK"],
+          "description": "Preferred visual theme mode."
+        },
+        "pinEnabled": {
+          "type": "boolean",
+          "description": "Whether numeric PIN lock is enabled."
+        },
+        "pinHash": {
+          "type": "string",
+          "description": "Salted SHA-256 hash of user numeric PIN."
+        },
+        "pinSalt": {
+          "type": "string",
+          "description": "Random salt for PIN hashing."
+        },
+        "biometricEnabled": {
+          "type": "boolean",
+          "description": "Whether biometric unlock is enabled."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp on creation (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp on last update (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "themeMode",
+        "pinEnabled",
+        "pinHash",
+        "pinSalt",
+        "biometricEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DailyRecord": {
+      "title": "DailyRecord",
+      "description": "Daily register combining Caja cash, coin denominations total, and synced Wallet total.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this record."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Calendar day key in YYYY-MM-DD format."
+        },
+        "cashCents": {
+          "type": "integer",
+          "description": "Cash registered in main Caja in cents."
+        },
+        "coinsCents": {
+          "type": "integer",
+          "description": "Total value of counted coins in cents."
+        },
+        "walletCents": {
+          "type": "integer",
+          "description": "Total value from Wallet summed into Caja in cents."
+        },
+        "coinCounts": {
+          "type": "object",
+          "description": "Map of coin denomination keys to integer quantities."
+        },
+        "savedToHistory": {
+          "type": "boolean",
+          "description": "Whether the user explicitly closed/saved this daily snapshot to history."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional note for the day."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp on creation (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp on update (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "dateKey",
+        "cashCents",
+        "coinsCents",
+        "walletCents",
+        "coinCounts",
+        "savedToHistory",
+        "note",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WalletEntry": {
+      "title": "WalletEntry",
+      "description": "Individual Wallet pocket/movement that automatically adds into the main Caja daily record.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this wallet entry."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Calendar day key in YYYY-MM-DD format."
+        },
+        "title": {
+          "type": "string",
+          "description": "Label or source of the wallet balance."
+        },
+        "amountCents": {
+          "type": "integer",
+          "description": "Amount in cents."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["CARD", "TRANSFER", "DIGITAL", "OTHER"],
+          "description": "Wallet category."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional note."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp on creation (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp on update (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "dateKey",
+        "title",
+        "amountCents",
+        "category",
+        "note",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile, theme preference, and PIN/biometric lock configuration."
+    },
+    "/users/{userId}/daily_records/{dateKey}": {
+      "schema": { "$ref": "#/entities/DailyRecord" },
+      "description": "Daily Caja cash, coin breakdown, and wallet totals indexed by YYYY-MM-DD."
+    },
+    "/users/{userId}/wallet_entries/{entryId}": {
+      "schema": { "$ref": "#/entities/WalletEntry" },
+      "description": "Wallet entries that roll up into the daily Caja register."
+    }
+  }
+}

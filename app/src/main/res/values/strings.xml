@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">Caja</string>
+    <string name="tab_caja">Caja</string>
+    <string name="tab_monedas">Monedas</string>
+    <string name="tab_wallet">Wallet</string>
+    <string name="tab_historial">Historial</string>
+    <string name="auth_title">Tu Caja, clara y segura</string>
+    <string name="auth_subtitle">Registra tu efectivo diario, cuenta monedas, suma tu Wallet y exporta tu historial en PDF.</string>
+    <string name="sign_in_google">Continuar con Google</string>
+    <string name="biometric_title">Desbloquear Caja</string>
+    <string name="biometric_subtitle">Usa tu huella digital o reconocimiento facial</string>
+    <string name="biometric_negative">Usar PIN</string>
+</resources>

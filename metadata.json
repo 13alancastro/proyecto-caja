@@ -1,0 +1,6 @@
+{
+  "name": "Caja",
+  "description": "Control diario de dinero en caja, conteo de monedas, wallet integrada, calendario de historial, exportación en PDF y seguridad con PIN y biometría.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
